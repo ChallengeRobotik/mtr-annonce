@@ -1,0 +1,20 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+[[mods]]
+modId="mtrannonces"
+version="1.1.0"
+displayName="MTR CityRail Annonces"
+description="Haut-parleur qui diffuse en jeu les annonces du site MTR CityRail."
+[[dependencies.mtrannonces]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.mtrannonces]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"
