@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/orientable",
+ "textures": {
+  "front": "mtrannonces:block/haut_parleur_face",
+  "side": "mtrannonces:block/haut_parleur_cote",
+  "top": "mtrannonces:block/haut_parleur_cote"
+ }
+}

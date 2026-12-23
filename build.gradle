@@ -1,0 +1,31 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+    id 'com.github.johnrengelman.shadow' version '8.1.1'
+}
+version = '1.0.0'
+group = 'fr.mtrcityrail'
+base { archivesName = 'mtrannonces-forge-1.20.1' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft { mappings channel: 'official', version: '1.20.1' }
+
+configurations {
+    embed
+    implementation.extendsFrom(embed)
+}
+repositories { mavenCentral() }
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.3.0'
+    embed 'javazoom:jlayer:1.0.1'   // lecture des MP3
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+jar { archiveClassifier = 'slim' }
+shadowJar {
+    archiveClassifier = ''
+    configurations = [project.configurations.embed]
+    relocate 'javazoom', 'fr.mtrcityrail.lib.javazoom'
+}
+reobf { shadowJar {} }
+assemble.dependsOn 'reobfShadowJar'

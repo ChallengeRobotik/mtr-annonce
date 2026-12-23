@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "mtrannonces:block/haut_parleur"
+  },
+  "facing=east": {
+   "model": "mtrannonces:block/haut_parleur",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "mtrannonces:block/haut_parleur",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "mtrannonces:block/haut_parleur",
+   "y": 270
+  }
+ }
+}

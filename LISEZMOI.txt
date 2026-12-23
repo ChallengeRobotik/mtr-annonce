@@ -1,0 +1,20 @@
+MOD MTR CITYRAIL ANNONCES (Forge 1.20.1)
+
+A. FABRIQUER LE .JAR
+1. Sur github.com : New repository (nom : mod-mtrannonces). Ne pas utiliser le depot du site.
+2. "uploading an existing file" : glisser TOUT le contenu du dossier decompresse (pas le zip), puis Commit.
+3. Verifier que le fichier .github/workflows/build.yml apparait. Sinon : Add file > Create new file,
+   taper le nom .github/workflows/build.yml, coller le contenu du fichier, Commit.
+4. Onglet Actions : attendre la coche verte (environ 5 a 10 minutes).
+5. Cliquer sur l'execution, puis telecharger "mod-mtrannonces" en bas de page. Dezipper : voila le .jar.
+   En cas de croix rouge : ouvrir l'etape en rouge et copier les lignes d'erreur a Claude.
+
+B. INSTALLER
+Mettre le .jar dans le dossier mods du SERVEUR et dans celui de CHAQUE joueur (launcher). Redemarrer.
+
+C. UTILISER (OP uniquement)
+Bloc "Haut-parleur MTR CityRail" (inventaire creatif, blocs fonctionnels), ou :
+  /give @p mtrannonces:haut_parleur
+Clic droit : coller l'adresse (ex. https://challengerobotik.github.io/MTRCityRail/Berault/1) et le rayon.
+Volume : reglage "Juke-box / Blocs musicaux" de Minecraft.
+Formats des annonces importees : MP3, OGG, WAV (pas M4A).
