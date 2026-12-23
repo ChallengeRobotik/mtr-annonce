@@ -142,7 +142,7 @@ public final class ClientAudio {
         if (p == null) return false;
         String dim = p.level().dimension().location().toString();
         return zones.stream().anyMatch(z -> stations.contains(z.station()) && z.dim().equals(dim)
-                && p.distanceToSqr(z.pos().getCenter()) <= (double) z.range() * z.range());
+                && z.size().box(z.pos()).contains(p.position()));
     }
 
     @SubscribeEvent

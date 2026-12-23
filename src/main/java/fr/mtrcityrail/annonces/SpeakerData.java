@@ -8,7 +8,7 @@ import java.util.*;
 
 /** Liste des haut-parleurs, sauvegardée avec le monde : ils écoutent même si la zone n'est pas chargée. */
 public final class SpeakerData extends SavedData {
-    public record Speaker(String dim, BlockPos pos, String url, int range) {
+    public record Speaker(String dim, BlockPos pos, String url, Size size) {
         public String station() { return Ids.stationId(url); }
     }
 
@@ -24,7 +24,9 @@ public final class SpeakerData extends SavedData {
         SpeakerData d = new SpeakerData();
         for (Tag t : tag.getList("list", Tag.TAG_COMPOUND)) {
             CompoundTag c = (CompoundTag) t;
-            Speaker s = new Speaker(c.getString("dim"), BlockPos.of(c.getLong("pos")), c.getString("url"), c.getInt("range"));
+            int old = c.getInt("range");   // blocs posés avec la première version
+            Size size = c.contains("rx") ? new Size(c.getInt("rx"), c.getInt("ry"), c.getInt("rz")) : new Size(old, old, old);
+            Speaker s = new Speaker(c.getString("dim"), BlockPos.of(c.getLong("pos")), c.getString("url"), size);
             if (s.station() != null) d.speakers.put(key(s.dim(), s.pos()), s);
         }
         return d;
@@ -37,7 +39,9 @@ public final class SpeakerData extends SavedData {
             c.putString("dim", s.dim());
             c.putLong("pos", s.pos().asLong());
             c.putString("url", s.url());
-            c.putInt("range", s.range());
+            c.putInt("rx", s.size().x());
+            c.putInt("ry", s.size().y());
+            c.putInt("rz", s.size().z());
             list.add(c);
         }
         tag.put("list", list);

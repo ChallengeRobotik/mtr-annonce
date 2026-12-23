@@ -53,7 +53,7 @@ public final class MtrMod {
 
     static Net.Zones zones(MinecraftServer server) {
         List<Net.Zone> list = SpeakerData.get(server).speakers.values().stream()
-                .map(s -> new Net.Zone(s.station(), s.dim(), s.pos(), s.range())).toList();
+                .map(s -> new Net.Zone(s.station(), s.dim(), s.pos(), s.size())).toList();
         return new Net.Zones(list);
     }
 
@@ -73,10 +73,10 @@ public final class MtrMod {
             return;
         }
         String dim = p.level().dimension().location().toString();
-        int range = Math.max(1, Math.min(500, m.range()));
+        Size size = m.size();
         SpeakerData.get(p.server).speakers.put(SpeakerData.key(dim, m.pos()),
-                new SpeakerData.Speaker(dim, m.pos().immutable(), m.url().trim(), range));
+                new SpeakerData.Speaker(dim, m.pos().immutable(), m.url().trim(), size));
         changed(p.server);
-        p.sendSystemMessage(Component.literal("§aHaut-parleur enregistré (rayon : " + range + " blocs)."));
+        p.sendSystemMessage(Component.literal("§aHaut-parleur enregistré (X " + size.x() + ", Y " + size.y() + ", Z " + size.z() + ")."));
     }
 }

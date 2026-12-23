@@ -36,7 +36,7 @@ public final class HautParleurBlock extends HorizontalDirectionalBlock {
             } else {
                 String dim = level.dimension().location().toString();
                 SpeakerData.Speaker s = SpeakerData.get(p.server).speakers.get(SpeakerData.key(dim, pos));
-                Net.send(p, new Net.Open(pos, s == null ? "" : s.url(), s == null ? 30 : s.range()));
+                Net.send(p, new Net.Open(pos, s == null ? "" : s.url(), s == null ? Size.DEFAULT : s.size()));
             }
         }
         return InteractionResult.CONSUME;

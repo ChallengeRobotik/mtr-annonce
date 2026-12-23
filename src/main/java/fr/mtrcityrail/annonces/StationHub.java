@@ -134,7 +134,7 @@ public final class StationHub {
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             String dim = p.level().dimension().location().toString();
             boolean inside = all.stream().anyMatch(s -> live.stations.contains(s.station()) && s.dim().equals(dim)
-                    && p.distanceToSqr(s.pos().getCenter()) <= (double) s.range() * s.range());
+                    && s.size().box(s.pos()).contains(p.position()));
             if (inside) Net.send(p, msg);
         }
     }

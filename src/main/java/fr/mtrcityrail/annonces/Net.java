@@ -17,14 +17,14 @@ import java.util.List;
 /** Messages échangés entre le serveur et les joueurs. */
 public final class Net {
     private static final SimpleChannel CH = NetworkRegistry.newSimpleChannel(
-            new ResourceLocation(MtrMod.ID, "main"), () -> "1", "1"::equals, "1"::equals);
+            new ResourceLocation(MtrMod.ID, "main"), () -> "2", "2"::equals, "2"::equals);
 
-    public record Zone(String station, String dim, BlockPos pos, int range) {}
+    public record Zone(String station, String dim, BlockPos pos, Size size) {}
     public record Zones(List<Zone> zones) {}
     public record Announce(String id, String station, List<String> files) {}
     public record Voice(String session, byte[] data) {}
-    public record Open(BlockPos pos, String url, int range) {}
-    public record Save(BlockPos pos, String url, int range) {}
+    public record Open(BlockPos pos, String url, Size size) {}
+    public record Save(BlockPos pos, String url, Size size) {}
 
     public static void send(ServerPlayer p, Object msg) { CH.send(PacketDistributor.PLAYER.with(() -> p), msg); }
     public static void toServer(Object msg) { CH.sendToServer(msg); }
@@ -36,8 +36,8 @@ public final class Net {
     public static void register() {
         CH.messageBuilder(Zones.class, 0, NetworkDirection.PLAY_TO_CLIENT)
           .encoder((m, b) -> b.writeCollection(m.zones(), (x, z) -> {
-              x.writeUtf(z.station()); x.writeUtf(z.dim()); x.writeBlockPos(z.pos()); x.writeVarInt(z.range()); }))
-          .decoder(b -> new Zones(b.readList(x -> new Zone(x.readUtf(), x.readUtf(), x.readBlockPos(), x.readVarInt()))))
+              x.writeUtf(z.station()); x.writeUtf(z.dim()); x.writeBlockPos(z.pos()); z.size().write(x); }))
+          .decoder(b -> new Zones(b.readList(x -> new Zone(x.readUtf(), x.readUtf(), x.readBlockPos(), Size.read(x)))))
           .consumerMainThread((m, c) -> client(() -> ClientAudio.zones(m.zones()))).add();
 
         CH.messageBuilder(Announce.class, 1, NetworkDirection.PLAY_TO_CLIENT)
@@ -51,13 +51,13 @@ public final class Net {
           .consumerMainThread((m, c) -> client(() -> ClientAudio.voice(m))).add();
 
         CH.messageBuilder(Open.class, 3, NetworkDirection.PLAY_TO_CLIENT)
-          .encoder((m, b) -> { b.writeBlockPos(m.pos()); b.writeUtf(m.url()); b.writeVarInt(m.range()); })
-          .decoder(b -> new Open(b.readBlockPos(), b.readUtf(), b.readVarInt()))
+          .encoder((m, b) -> { b.writeBlockPos(m.pos()); b.writeUtf(m.url()); m.size().write(b); })
+          .decoder(b -> new Open(b.readBlockPos(), b.readUtf(), Size.read(b)))
           .consumerMainThread((m, c) -> client(() -> ConfigScreen.open(m))).add();
 
         CH.messageBuilder(Save.class, 4, NetworkDirection.PLAY_TO_SERVER)
-          .encoder((m, b) -> { b.writeBlockPos(m.pos()); b.writeUtf(m.url()); b.writeVarInt(m.range()); })
-          .decoder(b -> new Save(b.readBlockPos(), b.readUtf(), b.readVarInt()))
+          .encoder((m, b) -> { b.writeBlockPos(m.pos()); b.writeUtf(m.url()); m.size().write(b); })
+          .decoder(b -> new Save(b.readBlockPos(), b.readUtf(), Size.read(b)))
           .consumerMainThread((m, c) -> MtrMod.save(c.get().getSender(), m)).add();
     }
 }
